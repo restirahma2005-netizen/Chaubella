@@ -21,4 +21,4 @@ for col, a in zip(cols, anggota):
             st.write(f'Peran: {a["peran"]}')
 
 st.divider()
-st.write("Dashboard ini dibuat untuk tugas kelompok mata kuliah ELA6105.")
+st.write("Dashboard ini dibuat untuk tugas kelompok mata kuliah Analisis Big Data.")
