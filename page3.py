@@ -1,56 +1,71 @@
-#! /usr/bin/env python3
-# vim:fenc=utf-8
-#
-# Copyleft © 2026 Anung <anung@trisakti.ac.id>
-# 2026-11-19 13:36
-# Distributed under terms of the MIT license.
-
-"""
-
-"""
+import plotly.express as px
 import streamlit as st
-import pandas as pd
 
-
-@st.cache_data
-def load_data():
-    return pd.read_csv("data_tpt_ipm_2020_2024.csv")
-
+from utils import hero, load_data, show_plot, style_fig
 
 df = load_data()
+prov = df[df["Provinsi"].str.upper() != "INDONESIA"]
+tahun_list = sorted(prov["Tahun"].unique(), reverse=True)
 
-st.header("📊 Data TPT dan IPM Indonesia")
-st.caption("Data mentah dari BPS, bisa difilter berdasarkan provinsi dan tahun.")
+hero("📈 Visualisasi Data", "Bandingkan provinsi dan lihat hubungan antara pengangguran dan pembangunan manusia.")
 
-# ---- Filter ----
-col1, col2 = st.columns(2)
+tab1, tab2, tab3 = st.tabs(["🏆 Peringkat Provinsi", "📉 Bandingkan Provinsi", "🔗 Hubungan TPT & IPM"])
 
-provinsi_list = sorted(df["Provinsi"].unique())
-pilih_provinsi = col1.multiselect("Provinsi", provinsi_list, default=[])
+# ---------- Tab 1: peringkat ----------
+with tab1:
+    c1, c2, c3, c4 = st.columns(4)
+    indikator = c1.selectbox("Indikator", ["TPT", "IPM"], key="ind1")
+    tahun = c2.selectbox("Tahun", tahun_list, key="th1")
+    urutan = c3.radio("Tampilkan", ["Tertinggi", "Terendah"], horizontal=True, key="urut1")
+    n = c4.slider("Jumlah provinsi", 5, int(prov["Provinsi"].nunique()), 10, key="n1")
 
-tahun_min, tahun_max = int(df["Tahun"].min()), int(df["Tahun"].max())
-pilih_tahun = col2.slider("Rentang Tahun", tahun_min, tahun_max, (tahun_min, tahun_max))
+    sub = prov[prov["Tahun"] == tahun].sort_values(indikator, ascending=(urutan == "Terendah")).head(n)
+    fig = px.bar(
+        sub, x=indikator, y="Provinsi", orientation="h", color=indikator,
+        color_continuous_scale="Purples",
+        title=f"{n} provinsi dengan {indikator} {urutan.lower()} ({tahun})",
+        text=indikator,
+    )
+    fig.update_traces(texttemplate="%{x:.2f}", textposition="outside")
+    fig.update_layout(
+        yaxis={"categoryorder": "total ascending" if urutan == "Tertinggi" else "total descending"},
+        coloraxis_showscale=False,
+    )
+    show_plot(style_fig(fig, height=max(380, 36 * n + 120)))
 
-data = df[df["Tahun"].between(*pilih_tahun)]
-if pilih_provinsi:
-    data = data[data["Provinsi"].isin(pilih_provinsi)]
+# ---------- Tab 2: bandingkan ----------
+with tab2:
+    terbaru = prov[prov["Tahun"] == prov["Tahun"].max()]
+    default = terbaru.sort_values("IPM", ascending=False)["Provinsi"].head(3).tolist()
 
-# ---- Ringkasan ----
-m1, m2, m3 = st.columns(3)
-m1.metric("Jumlah Baris", len(data))
-m2.metric("Rata-rata TPT", f'{data["TPT"].mean():.2f}%')
-m3.metric("Rata-rata IPM", f'{data["IPM"].mean():.2f}')
+    pilih = st.multiselect("Pilih provinsi", sorted(prov["Provinsi"].unique()), default=default)
+    indikator2 = st.radio("Indikator", ["TPT", "IPM"], horizontal=True, key="ind2")
 
-# ---- Tabel ----
-st.dataframe(data, use_container_width=True, hide_index=True)
+    if pilih:
+        fig = px.line(
+            prov[prov["Provinsi"].isin(pilih)],
+            x="Tahun", y=indikator2, color="Provinsi", markers=True,
+            title=f"Perbandingan {indikator2} antarprovinsi",
+        )
+        fig.update_traces(line=dict(width=3), marker=dict(size=9))
+        fig.update_xaxes(dtick=1)
+        show_plot(style_fig(fig, height=460))
+    else:
+        st.info("Pilih minimal satu provinsi untuk membandingkan.")
 
-st.download_button(
-    "⬇️ Download data (CSV)",
-    data.to_csv(index=False).encode("utf-8"),
-    file_name="data_tpt_ipm_filter.csv",
-    mime="text/csv",
-)
+# ---------- Tab 3: scatter ----------
+with tab3:
+    tahun3 = st.selectbox("Tahun", tahun_list, key="th3")
+    sub = prov[prov["Tahun"] == tahun3]
+    fig = px.scatter(
+        sub, x="IPM", y="TPT", hover_name="Provinsi", color="TPT",
+        color_continuous_scale="Viridis",
+        title=f"Hubungan IPM dan TPT antarprovinsi ({tahun3})",
+    )
+    fig.update_traces(marker=dict(size=13, line=dict(width=1, color="white")))
+    fig.update_layout(coloraxis_showscale=False)
+    show_plot(style_fig(fig, height=480))
 
-with st.expander("Statistik deskriptif"):
-    st.write(data[["TPT", "IPM"]].describe())
-
+    r = sub["IPM"].corr(sub["TPT"])
+    arah = "positif" if r > 0 else "negatif"
+    st.caption(f"Korelasi IPM dan TPT tahun {tahun3}: **{r:.2f}** (hubungan {arah}).")

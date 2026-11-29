@@ -6,16 +6,19 @@
 # Distributed under terms of the MIT license.
 
 """
-Template source code tugas kelompok ELA6105
+Template source code tugas kelompok Analisis Big Data
 """
 
 import streamlit as st
+from utils import setup_page  
 
 st.set_page_config (
     page_title="Kelompok 007",
-    page_icon="X",
+    page_icon="📊",
     layout="wide"
 )
+
+setup_page()     
 
 st.title("Proyek Kelompok 007")
 st.caption("Aplikasi streamlit kelompok 007")
