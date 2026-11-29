@@ -9,10 +9,8 @@
 
 """
 import streamlit as st
-import plotly.express as px
-import numpy as np
-import matplotlib.pyplot as plt
 import pandas as pd
+from utils import hero, show_table 
 
 
 @st.cache_data
@@ -22,8 +20,7 @@ def load_data():
 
 df = load_data()
 
-st.header("Data TPT dan IPM Indonesia")
-st.caption("Data mentah dari BPS, bisa difilter berdasarkan provinsi dan tahun.")
+hero("📊Data TPT dan IPM Indonesia", "Data mentah dari BPS, bisa difilter berdasarkan provinsi dan tahun.")
 
 # --- Filter ----
 col1, col2 = st.columns(2)
@@ -45,17 +42,15 @@ m2.metric("Rata-rata TPT", f'{data["TPT"].mean():.2f}%')
 m3.metric("Rata-rata IPM", f'{data["IPM"].mean():.2f}')
 
 # --- Tabel ----
-st.dataframe(data, use_container_width=True, hide_index=True)
+show_table(data, hide_index=True)
 
 st.download_button(
-    "Download data (CSV)",
+    "📥Download data (CSV)",
     data.to_csv(index=False).encode("utf-8"),
     file_name="data_tpt_ipm_filter.csv",
     mime="text/csv",
 )
 
-with st. expander("Statistik deskriptig"):
+with st.expander("Statistik deskriptif"):
     st.write(data[["TPT", "IPM"]].describe())
-                              
-st.write(df)
-
+                    
