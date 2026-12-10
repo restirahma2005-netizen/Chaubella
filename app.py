@@ -6,25 +6,29 @@
 # Distributed under terms of the MIT license.
 
 """
-Template source code tugas kelompok ELA6105
+Template source code tugas kelompok Analisis Big Data
 """
 
 import streamlit as st
+from utils import setup_page  
 
 st.set_page_config (
-    page_title="Kelompok 007",
-    page_icon="X",
+    page_title="Kelompok 02",
+    page_icon="📊",
     layout="wide"
 )
 
-st.title("Proyek Kelompok 007")
-st.caption("Aplikasi streamlit kelompok 007")
+setup_page() 
+
+
+st.title("Proyek Kelompok 02")
+st.caption("Aplikasi streamlit kelompok 02")
 
 pages = [
     st.Page("page1.py", title="Home", icon="🏠"),
     st.Page("page2.py", title="Data", icon="📊"),
     st.Page("page3.py", title="Visualisasi", icon="⚙️"),
-    st.Page("page4.py", title="Profil", icon="👤")
+    st.Page("page4.py", title="Profil kelompok", icon="👤")
 ]
 
 pg = st.navigation (
@@ -33,3 +37,4 @@ pg = st.navigation (
     expanded = True
 )
 
+pg.run()
