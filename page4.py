@@ -1,5 +1,3 @@
-
-
 import os
 import streamlit as st
 from utils import hero
@@ -12,21 +10,25 @@ anggota = [
     {
         "nama": "Mecca El Shina",
         "nim": "021002405011",
+        "peran": "Home Page",
         "foto": "mecca.jpg.jpeg"
     },
     {
         "nama": "Resti Fatih Isnaini Rahma",
         "nim": "021002405014",
+        "peran": "Profil Kelompok",
         "foto": "resti.jpg.jpeg"
     },
     {
         "nama": "Gia Zhulaika Amanah",
         "nim": "021002405015",
+        "peran": "Data Visualization",
         "foto": "gia.jpg.jpeg"
     },
     {
         "nama": "Hilma Zakiyatul Fakiroh",
         "nim": "021002405024",
+        "peran": "Data",
         "foto": "hilma.jpg.jpeg"
     }
 ]
@@ -54,13 +56,23 @@ st.markdown("""
     font-size: 14px;
 }
 
+.role {
+    display: inline-block;
+    background: #eee8ff;
+    color: #7045d9;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
 .motto {
     color: #7045d9;
     font-size: 12px;
     font-style: italic;
     font-weight: 600;
     text-align: center;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -117,8 +129,15 @@ for col, a in zip(cols, anggota):
 
             st.caption(f"NIM: {a['nim']}")
 
+            # PERAN
             st.markdown(
-                f'<div class="motto">{motto}</div>',
+                f'<div class="role">{a["peran"]}</div>',
+                unsafe_allow_html=True
+            )
+
+            # MOTTO
+            st.markdown(
+                f'<div class="motto">"{motto}"</div>',
                 unsafe_allow_html=True
             )
 
@@ -166,4 +185,5 @@ st.markdown("""
 # FOOTER
 st.write("")
 st.caption("© 2026 Kelompok 02 Chaubella | Analisis Big Data")
+
 
