@@ -20,6 +20,46 @@ st.set_page_config(
     layout="wide",
 )
 
+
+st.markdown("---")
+
+st.header("📚 Landasan Teori")
+
+st.subheader("1. Pengertian Pengangguran")
+st.write("""
+Pengangguran merupakan kondisi ketika seseorang
+yang termasuk dalam angkatan kerja belum memperoleh
+pekerjaan atau sedang mencari pekerjaan.
+""")
+
+st.subheader("2. Tingkat Pengangguran Terbuka (TPT)")
+st.write("""
+Tingkat Pengangguran Terbuka (TPT) merupakan
+persentase jumlah pengangguran terhadap jumlah
+angkatan kerja.
+""")
+
+st.subheader("3. Indeks Pembangunan Manusia (IPM)")
+st.write("""
+Indeks Pembangunan Manusia (IPM) merupakan indikator
+untuk mengukur kualitas hidup manusia melalui dimensi
+kesehatan, pendidikan, dan standar hidup layak.
+""")
+
+st.subheader("4. Hubungan TPT dan IPM")
+st.write("""
+Hubungan antara TPT dan IPM dianalisis untuk
+mengetahui keterkaitan kondisi ketenagakerjaan
+dengan pembangunan manusia di Indonesia.
+""")
+
+st.subheader("5. Tujuan Analisis")
+st.write("""
+- Mengetahui kondisi pengangguran di Indonesia.
+- Membandingkan TPT antarprovinsi.
+- Menganalisis hubungan TPT dengan IPM.
+""")
+
 st.title("Annyeonghaseyo, kelompok 2 imnida, kita akan memperlihatkan data Perkembangan TPT dan IPM Indonesia")
 st.caption("Chaubella")
 
