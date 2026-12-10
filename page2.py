@@ -37,7 +37,7 @@ cari = st.text_input("🔍 Cari Provinsi", placeholder="Masukkan nama provinsi..
 data = df[df["Tahun"].between(*pilih_tahun)]
 
 if pilih_provinsi:
-    data = data[data["Provinsi"].isin(pilih_provinsi)]
+    data = data[data["Provinsi"].isi(pilih_provinsi)]
 
 if cari:
     data = data[data["Provinsi"].str.contains(cari, case=False, na=False)]
@@ -102,18 +102,12 @@ st.download_button(
 )
 
 # --- Download Excel ---
-from io import BytesIO
-
-buffer = BytesIO()
-
-with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
-    data_tabel.to_excel(writer, index=False, sheet_name="Data TPT IPM")
-
 st.download_button(
-    "📊 Download data (Excel)",
-    data=buffer.getvalue(),
-    file_name="data_tpt_ipm_filter.xlsx",
-    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    label="📥 Download Data (CSV)",
+    data=data_tabel.to_csv(index=False).encode("utf-8-sig"),
+    file_name="data_tpt_ipm_filter.csv",
+    mime="text/csv",
+    use_container_width=True
 )
 
 with st.expander("Statistik deskriptif"):
