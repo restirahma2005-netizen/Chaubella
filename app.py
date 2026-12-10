@@ -27,7 +27,7 @@ pages = [
     st.Page("page1.py", title="Home", icon="🏠"),
     st.Page("page2.py", title="Data", icon="📊"),
     st.Page("page3.py", title="Visualisasi", icon="⚙️"),
-    st.Page("page4.py", title="Profil", icon="👤")
+    st.Page("page4.py", title="Profil kelompok", icon="👤")
 ]
 
 pg = st.navigation (
