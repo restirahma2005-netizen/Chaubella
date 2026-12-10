@@ -18,7 +18,33 @@ st.set_page_config (
     layout="wide"
 )
 
-setup_page()     
+setup_page() 
+st.markdown("""
+<style>
+
+/* Background sidebar pink */
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #F9A8D4,
+        #EC4899,
+        #BE185D
+    );
+}
+
+/* Tulisan sidebar putih */
+[data-testid="stSidebar"] * {
+    color: white;
+}
+
+/* Menu yang sedang dipilih */
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+    background-color: #DB2777;
+    border-radius: 10px;
+}
+
+</style>
+""", unsafe_allow_html=True)
 
 st.title("Proyek Kelompok 02")
 st.caption("Aplikasi streamlit kelompok 02")
