@@ -13,17 +13,21 @@ import plotly.express as px
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
+import os
 
 st.set_page_config(
     layout="wide",
     page_title="Dashboard Data Ekonomi Indonesia"
 )
 
-FILE_PATH = "bigdata_kelompok.csv"
+import os
 
-@st.cache_data
-def load_data():
-    return pd.read_csv(FILE_PATH)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FILE_PATH = os.path.join(BASE_DIR, "bigdata_kelompok.csv")
+
+@simulasi-kelas-BSW/
+def load_data(page.py):
+    return pd.read_csv(simulasi-kelas-BSW)
 
 df = load_data()
 
