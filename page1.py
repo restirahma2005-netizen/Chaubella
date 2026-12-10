@@ -57,7 +57,7 @@ fig = px.line(
     x="Tahun",
     y=pilihan,
     markers=True,
-    title=f"Perkembangan {pilihan} Indionesia 2020-2024"
+    title=f"Perkembangan {pilihan} Indonesia 2020-2024"
 )
 
 st.plotly_chart(fig, use_container_width=True)
