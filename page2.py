@@ -1,27 +1,12 @@
-#! /usr/bin/env python3
-# vim:fenc=utf-8
-#
-# Copyleft © 2026 Anung <anung@trisakti.ac.id>
-# 2026-11-19 13:35
-# Distributed under terms of the MIT license.
-
-"""
-
-"""
-import streamlit as st
-import pandas as pd
-from utils import hero, show_table 
-
-
 
 import streamlit as st
 import pandas as pd
 from utils import hero, show_table
 
 
-# =====================================
-# MEMUAT DATA
-# =====================================
+# ==============================
+# LOAD DATA
+# ==============================
 
 @st.cache_data
 def load_data():
@@ -30,18 +15,10 @@ def load_data():
 
 df = load_data()
 
-# Memastikan format data benar
-df["Tahun"] = pd.to_numeric(df["Tahun"], errors="coerce")
-df["TPT"] = pd.to_numeric(df["TPT"], errors="coerce")
-df["IPM"] = pd.to_numeric(df["IPM"], errors="coerce")
 
-df = df.dropna(subset=["Tahun", "TPT", "IPM", "Provinsi"])
-df["Tahun"] = df["Tahun"].astype(int)
-
-
-# =====================================
+# ==============================
 # HEADER
-# =====================================
+# ==============================
 
 hero(
     "📊 Data TPT dan IPM Indonesia",
@@ -49,15 +26,13 @@ hero(
 )
 
 
-# =====================================
+# ==============================
 # FILTER DATA
-# =====================================
-
-st.subheader("🔎 Filter dan Pencarian Data")
+# ==============================
 
 col1, col2 = st.columns(2)
 
-provinsi_list = sorted(df["Provinsi"].unique())
+provinsi_list = sorted(df["Provinsi"].dropna().unique())
 
 pilih_provinsi = col1.multiselect(
     "Pilih Provinsi",
@@ -75,17 +50,22 @@ pilih_tahun = col2.slider(
     (tahun_min, tahun_max)
 )
 
-# Pencarian provinsi
+
+# ==============================
+# PENCARIAN PROVINSI
+# ==============================
+
 cari = st.text_input(
-    "🔍 Cari Nama Provinsi",
+    "🔍 Cari Provinsi",
     placeholder="Masukkan nama provinsi..."
 )
 
-# =====================================
-# PROSES FILTER
-# =====================================
 
-data = df[df["Tahun"].between(*pilih_tahun)].copy()
+# ==============================
+# FILTER DATAFRAME
+# ==============================
+
+data = df[df["Tahun"].between(*pilih_tahun)]
 
 if pilih_provinsi:
     data = data[data["Provinsi"].isin(pilih_provinsi)]
@@ -100,25 +80,17 @@ if cari:
     ]
 
 
-# =====================================
-# RINGKASAN STATISTIK
-# =====================================
+# ==============================
+# RINGKASAN DATA
+# ==============================
 
-st.subheader("📌 Ringkasan Statistik")
+st.subheader("📈 Ringkasan Data")
 
-if data.empty:
+m1, m2, m3 = st.columns(3)
 
-    st.warning("Data tidak ditemukan. Silakan ubah filter pencarian.")
+m1.metric("Jumlah Baris", len(data))
 
-else:
-
-    m1, m2, m3 = st.columns(3)
-
-    m1.metric(
-        "Jumlah Baris",
-        len(data)
-    )
-
+if not data.empty:
     m2.metric(
         "Rata-rata TPT",
         f'{data["TPT"].mean():.2f}%'
@@ -128,15 +100,20 @@ else:
         "Rata-rata IPM",
         f'{data["IPM"].mean():.2f}'
     )
+else:
+    m2.metric("Rata-rata TPT", "-")
+    m3.metric("Rata-rata IPM", "-")
 
 
-    # =====================================
-    # STATISTIK TERTINGGI DAN TERENDAH
-    # =====================================
+# ==============================
+# STATISTIK TERTINGGI DAN TERENDAH
+# ==============================
 
-    st.subheader("🏆 Statistik Tertinggi dan Terendah")
+st.subheader("🏆 Statistik Tertinggi dan Terendah")
 
-    a, b, c, d = st.columns(4)
+a, b, c, d = st.columns(4)
+
+if not data.empty:
 
     max_tpt = data.loc[data["TPT"].idxmax()]
     min_tpt = data.loc[data["TPT"].idxmin()]
@@ -147,101 +124,90 @@ else:
     a.metric(
         "TPT Tertinggi",
         f'{max_tpt["TPT"]:.2f}%',
-        f'{max_tpt["Provinsi"]} ({max_tpt["Tahun"]})'
+        max_tpt["Provinsi"]
     )
 
     b.metric(
         "TPT Terendah",
         f'{min_tpt["TPT"]:.2f}%',
-        f'{min_tpt["Provinsi"]} ({min_tpt["Tahun"]})'
+        min_tpt["Provinsi"]
     )
 
     c.metric(
         "IPM Tertinggi",
         f'{max_ipm["IPM"]:.2f}',
-        f'{max_ipm["Provinsi"]} ({max_ipm["Tahun"]})'
+        max_ipm["Provinsi"]
     )
 
     d.metric(
         "IPM Terendah",
         f'{min_ipm["IPM"]:.2f}',
-        f'{min_ipm["Provinsi"]} ({min_ipm["Tahun"]})'
+        min_ipm["Provinsi"]
     )
 
-
-    # =====================================
-    # KATEGORI IPM
-    # =====================================
-
-    def kategori_ipm(nilai):
-
-        if nilai < 60:
-            return "Rendah"
-
-        elif nilai < 70:
-            return "Sedang"
-
-        elif nilai < 80:
-            return "Tinggi"
-
-        else:
-            return "Sangat Tinggi"
+else:
+    st.warning("Data tidak ditemukan.")
 
 
-    data_tabel = data.copy()
+# ==============================
+# TABEL DATA
+# ==============================
 
-    data_tabel["Kategori IPM"] = (
-        data_tabel["IPM"].apply(kategori_ipm)
-    )
-
-
-    # =====================================
-    # TABEL DATA
-    # =====================================
-
-    st.subheader("📋 Tabel Data TPT dan IPM")
-
-    show_table(
-        data_tabel,
-        hide_index=True
-    )
-
-    st.caption(
-        f"Menampilkan {len(data_tabel)} baris data."
-    )
+st.subheader("📋 Tabel Data TPT dan IPM")
 
 
-    # =====================================
-    # DOWNLOAD CSV
-    # =====================================
-
-    st.subheader("📥 Unduh Dataset")
-
-    st.download_button(
-        label="📥 Download Data (CSV)",
-        data=data_tabel.to_csv(
-            index=False
-        ).encode("utf-8-sig"),
-        file_name="data_tpt_ipm_filter.csv",
-        mime="text/csv",
-        use_container_width=True
-    )
+def kategori_ipm(nilai):
+    if nilai < 60:
+        return "Rendah"
+    elif nilai < 70:
+        return "Sedang"
+    elif nilai < 80:
+        return "Tinggi"
+    else:
+        return "Sangat Tinggi"
 
 
-    # =====================================
-    # STATISTIK DESKRIPTIF
-    # =====================================
+data_tabel = data.copy()
 
-    with st.expander("📊 Statistik Deskriptif"):
+data_tabel["Kategori IPM"] = data_tabel["IPM"].apply(
+    kategori_ipm
+)
 
+show_table(data_tabel, hide_index=True)
+
+
+# ==============================
+# DOWNLOAD DATA
+# ==============================
+
+st.download_button(
+    label="📥 Download Data (CSV)",
+    data=data_tabel.to_csv(
+        index=False
+    ).encode("utf-8-sig"),
+    file_name="data_tpt_ipm_filter.csv",
+    mime="text/csv",
+    use_container_width=True
+)
+
+
+# ==============================
+# STATISTIK DESKRIPTIF
+# ==============================
+
+with st.expander("📊 Statistik Deskriptif"):
+
+    if not data.empty:
         st.write(
             data[["TPT", "IPM"]].describe()
         )
+    else:
+        st.info("Tidak ada data untuk ditampilkan.")
 
 
-# =====================================
+# ==============================
 # INFORMASI DATASET
-# =====================================
+# ==============================
 
 with st.expander("ℹ️ Informasi Dataset"):
 
@@ -254,24 +220,16 @@ with st.expander("ℹ️ Informasi Dataset"):
 
     col2.metric(
         "Periode Awal",
-        df["Tahun"].min()
+        int(df["Tahun"].min())
     )
 
     col3.metric(
         "Periode Akhir",
-        df["Tahun"].max()
+        int(df["Tahun"].max())
     )
 
     st.write("**Sumber Data:** Badan Pusat Statistik (BPS)")
 
-    st.write("**Variabel Penelitian:**")
-
+    st.write("**Variabel:**")
     st.write("- Tingkat Pengangguran Terbuka (TPT)")
     st.write("- Indeks Pembangunan Manusia (IPM)")
-
-    st.write(
-        "**Periode Pengamatan:** "
-        f"{df['Tahun'].min()}–{df['Tahun'].max()}"
-    )
-
-                    
