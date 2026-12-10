@@ -20,18 +20,33 @@ st.set_page_config(
     layout="wide",
 )
 
+st.title("Annyeonghaseyo, kelompok 2 imnida, kita akan memperlihatkan data Perkembangan TPT dan IPM Indonesia")
+st.caption("Chaubella")
+
 
 st.markdown("---")
 
-st.header("📚 Landasan Teori")
-
-st.subheader("1. Pengertian Pengangguran")
+st.header("📚 LANDASAN TEORI")
 st.write("""
-Pengangguran merupakan kondisi ketika seseorang
-yang termasuk dalam angkatan kerja belum memperoleh
-pekerjaan atau sedang mencari pekerjaan.
+Landasan teori ini digunakan sebagai dasar dalam
+menganalisis Tingkat Pengangguran Terbuka (TPT)
+dan Indeks Pembangunan Manusia (IPM) di Indonesia.
 """)
 
+# 1. Pengangguran
+st.subheader("1. Pengertian Pengangguran")
+st.write("""
+Pengangguran merupakan penduduk usia kerja yang
+belum memiliki pekerjaan dan termasuk dalam kategori
+pengangguran berdasarkan konsep ketenagakerjaan BPS.
+""")
+
+st.markdown("""
+**Sumber:**
+[Badan Pusat Statistik - Konsep dan Definisi Ketenagakerjaan](https://web-api.bps.go.id/download.php?f=WOG1lCK6KEfjf7kkMjRirzVNVFZhNHFxRk1wT1EzdEFkNDdqc0RQUURiSHlWN05vU2QvZ3RHUGNPT2JPTXZoenp6MC9iZkFjdHlWdmRlVEFtSW00UWdxZEx2S1VDSi9tY3VBeTdkTFV3c3YvcTdtKzdxUXlaRVVYd0ZrRkpjT0I1cDEzK1UwYkIxd2NnR2lGUVNOOU1SQTNTbmkwZHhHT3F4NHA1eEE0dVRoVTgweEJUelFoOFhvRGppbVlEZG9tcGpaelRmMVIyYkthYVhWZVpYY1RKbUhHSklYTzV4NElVUElVWmNuYTE3OGpmVVNVQWQ4L2pHODJzeXUvUVVuR2s5SWhYU24yQUlTeFl3N3U0SUdvMjVFdWZoWkpPZys4R05UMmdRPT0%3D)
+""")
+
+# 2. TPT
 st.subheader("2. Tingkat Pengangguran Terbuka (TPT)")
 st.write("""
 Tingkat Pengangguran Terbuka (TPT) merupakan
@@ -39,29 +54,63 @@ persentase jumlah pengangguran terhadap jumlah
 angkatan kerja.
 """)
 
+st.latex(r"TPT = \frac{Jumlah\ Pengangguran}{Jumlah\ Angkatan\ Kerja} \times 100\%")
+
+st.markdown("""
+**Sumber:**
+[BPS - Metadata Indikator Tingkat Pengangguran Terbuka](https://sirusa.bps.go.id/metadata/indikator/a01e3c6e-4ff4-b123-802d-0fd123354d1b)
+""")
+
+# 3. IPM
 st.subheader("3. Indeks Pembangunan Manusia (IPM)")
 st.write("""
 Indeks Pembangunan Manusia (IPM) merupakan indikator
-untuk mengukur kualitas hidup manusia melalui dimensi
-kesehatan, pendidikan, dan standar hidup layak.
+yang digunakan untuk mengukur kualitas pembangunan
+manusia melalui tiga dimensi dasar:
 """)
 
+st.markdown("""
+- **Kesehatan:** Umur Harapan Hidup.
+- **Pendidikan:** Harapan Lama Sekolah dan Rata-rata Lama Sekolah.
+- **Standar Hidup Layak:** Pengeluaran Riil Per Kapita yang Disesuaikan.
+""")
+
+st.markdown("""
+**Sumber:**
+[BPS - Metadata Indikator Indeks Pembangunan Manusia](https://sirusa.web.bps.go.id/sirusa/indikator/5f03eaac-a8b7-dc6e-4b73-26999b26af8f)
+""")
+
+# 4. Hubungan TPT dan IPM
 st.subheader("4. Hubungan TPT dan IPM")
 st.write("""
-Hubungan antara TPT dan IPM dianalisis untuk
-mengetahui keterkaitan kondisi ketenagakerjaan
-dengan pembangunan manusia di Indonesia.
+Analisis hubungan TPT dan IPM dilakukan untuk
+mengetahui keterkaitan antara kondisi ketenagakerjaan
+dengan tingkat pembangunan manusia di berbagai
+provinsi di Indonesia.
+
+Analisis ini bertujuan melihat pola hubungan kedua
+indikator, bukan langsung menyimpulkan hubungan sebab-akibat.
 """)
 
+# 5. Tujuan Analisis
 st.subheader("5. Tujuan Analisis")
-st.write("""
-- Mengetahui kondisi pengangguran di Indonesia.
-- Membandingkan TPT antarprovinsi.
-- Menganalisis hubungan TPT dengan IPM.
+st.markdown("""
+1. Mengetahui kondisi pengangguran di Indonesia.
+2. Membandingkan tingkat pengangguran antarprovinsi.
+3. Mengetahui kondisi pembangunan manusia di Indonesia.
+4. Menganalisis hubungan TPT dengan IPM antarprovinsi.
 """)
 
-st.title("Annyeonghaseyo, kelompok 2 imnida, kita akan memperlihatkan data Perkembangan TPT dan IPM Indonesia")
-st.caption("Chaubella")
+# Daftar pustaka
+st.markdown("---")
+st.header("📖 Daftar Pustaka")
+
+st.markdown("""
+1. Badan Pusat Statistik. Konsep dan Definisi Ketenagakerjaan.
+2. Badan Pusat Statistik. Metadata Indikator Tingkat Pengangguran Terbuka.
+3. Badan Pusat Statistik. Metadata Indikator Indeks Pembangunan Manusia.
+""")
+
 
 # Mengaambil data nasional
 nasional = df[df["Provinsi"].str.upper() == "INDONESIA"].copy()
