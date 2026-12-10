@@ -2,7 +2,7 @@ import os
 import streamlit as st
 from utils import hero                    
 
-hero("👥 Anggota", "Kelompok 007 Chaubella")
+hero("👥 Anggota", "Kelompok 02 Chaubella")
 
 anggota = [
     {"nama": "Mecca El Shina", "nim": "021002405011", "foto": "mecca.jpg.jpeg"},
