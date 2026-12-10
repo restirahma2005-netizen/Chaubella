@@ -1,4 +1,5 @@
 
+
 import os
 import streamlit as st
 from utils import hero
@@ -11,32 +12,27 @@ anggota = [
     {
         "nama": "Mecca El Shina",
         "nim": "021002405011",
-        "peran": "Home Page",
-        "deskripsi": "Bertanggung jawab dalam pengembangan halaman utama aplikasi.",
         "foto": "mecca.jpg.jpeg"
     },
     {
         "nama": "Resti Fatih Isnaini Rahma",
         "nim": "021002405014",
-        "peran": "Profil Kelompok",
-        "deskripsi": "Bertanggung jawab dalam pengembangan halaman profil kelompok.",
         "foto": "resti.jpg.jpeg"
     },
     {
         "nama": "Gia Zhulaika Amanah",
         "nim": "021002405015",
-        "peran": "Data Visualization",
-        "deskripsi": "Bertanggung jawab dalam visualisasi dan penyajian data.",
         "foto": "gia.jpg.jpeg"
     },
     {
         "nama": "Hilma Zakiyatul Fakiroh",
         "nim": "021002405024",
-        "peran": "Data Management",
-        "deskripsi": "Bertanggung jawab dalam pengelolaan dan pengolahan data.",
         "foto": "hilma.jpg.jpeg"
     }
 ]
+
+# MOTTO
+motto = "One Team, One Vision, One Impact."
 
 # CUSTOM CSS
 st.markdown("""
@@ -58,17 +54,17 @@ st.markdown("""
     font-size: 14px;
 }
 
-.role {
-    display: inline-block;
-    background: #eee8ff;
+.motto {
     color: #7045d9;
-    padding: 6px 12px;
-    border-radius: 20px;
     font-size: 12px;
+    font-style: italic;
     font-weight: 600;
+    text-align: center;
+    margin-top: 10px;
 }
 </style>
 """, unsafe_allow_html=True)
+
 
 # STATISTIK KELOMPOK
 c1, c2, c3 = st.columns(3)
@@ -97,6 +93,7 @@ with c3:
     </div>
     """, unsafe_allow_html=True)
 
+
 st.write("")
 
 # PROFIL ANGGOTA
@@ -121,12 +118,10 @@ for col, a in zip(cols, anggota):
             st.caption(f"NIM: {a['nim']}")
 
             st.markdown(
-                f'<div class="role">{a["peran"]}</div>',
+                f'<div class="motto">{motto}</div>',
                 unsafe_allow_html=True
             )
 
-            st.write("")
-            st.write(a["deskripsi"])
 
 # ABOUT GROUP
 st.divider()
@@ -141,24 +136,34 @@ mata kuliah Analisis Big Data.
 
 Setiap anggota memiliki tanggung jawab masing-masing,
 mulai dari pengembangan halaman utama, pengelolaan data,
-visualisasi data, hingga penyajian profil kelompok.
-Kolaborasi ini bertujuan menghasilkan aplikasi yang
-informatif, interaktif, dan mudah digunakan.
+visualisasi data, hingga penyajian informasi kelompok.
+
+Melalui kolaborasi ini, kami berupaya menghasilkan
+aplikasi yang informatif, interaktif, dan mudah digunakan.
 """)
 
-# MOTTO
+
+# MOTTO BANNER
 st.markdown("""
 <div style="
     background: linear-gradient(135deg, #5945e8, #853bea);
-    padding: 22px;
+    padding: 25px;
     border-radius: 15px;
     text-align: center;
     color: white;
+    margin-top: 15px;
 ">
-    <h3 style="color:white;">Together We Build, Together We Grow ✨</h3>
-    <p style="color:#eee;">Kelompok 02 Chaubella</p>
+    <h3 style="color:white;">
+        One Team, One Vision, One Impact. ✨
+    </h3>
+    <p style="color:#eee;">
+        Kelompok 02 Chaubella
+    </p>
 </div>
 """, unsafe_allow_html=True)
 
+
+# FOOTER
 st.write("")
 st.caption("© 2026 Kelompok 02 Chaubella | Analisis Big Data")
+
