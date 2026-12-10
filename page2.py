@@ -233,5 +233,3 @@ with st.expander("ℹ️ Informasi Dataset"):
     st.write("**Variabel:**")
     st.write("- Tingkat Pengangguran Terbuka (TPT)")
     st.write("- Indeks Pembangunan Manusia (IPM)")
-
-pg.run()
