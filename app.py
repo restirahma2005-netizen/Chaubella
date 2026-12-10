@@ -13,15 +13,15 @@ import streamlit as st
 from utils import setup_page  
 
 st.set_page_config (
-    page_title="Kelompok 007",
+    page_title="Kelompok 02",
     page_icon="📊",
     layout="wide"
 )
 
 setup_page()     
 
-st.title("Proyek Kelompok 007")
-st.caption("Aplikasi streamlit kelompok 007")
+st.title("Proyek Kelompok 02")
+st.caption("Aplikasi streamlit kelompok 02")
 
 pages = [
     st.Page("page1.py", title="Home", icon="🏠"),
