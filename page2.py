@@ -1,7 +1,28 @@
 
 import streamlit as st
 import pandas as pd
+<<<<<<< HEAD
 from utils import hero, show_table
+=======
+<<<<<<< HEAD
+import os
+
+st.set_page_config(
+    layout="wide",
+    page_title="Dashboard Data Ekonomi Indonesia"
+)
+
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FILE_PATH = os.path.join(BASE_DIR, "bigdata_kelompok.csv")
+
+@simulasi-kelas-BSW/
+def load_data(page.py):
+    return pd.read_csv(simulasi-kelas-BSW)
+=======
+from utils import hero, show_table 
+>>>>>>> f0b63c517286eecaa9b8ea66b98fee251b67ab54
 
 
 # ==============================
@@ -12,6 +33,7 @@ from utils import hero, show_table
 def load_data():
     return pd.read_csv("data_tpt_ipm_2020_2024.csv")
 
+>>>>>>> b97207804bbf799ccf9a154a2ac9d5eabad40fb3
 
 df = load_data()
 
